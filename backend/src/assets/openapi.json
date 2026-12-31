@@ -15,7 +15,7 @@
   },
   "servers": [
     {
-      "url": "https://techkart.dedyn.io",
+      "url": "https://techkart.dedyn.io/api/v1",
       "description": "Not Active"
     }
   ],
