@@ -2,22 +2,23 @@
   "openapi": "3.0.1",
   "info": {
     "title": "techkart",
-    "description": "TechKart is a full-stack e-commerce application built with Node.js, Express.js, MongoDB and React.js. It provides user authentication, authorization, product management, order management and payment gateway integration.",
+    "description": "TechKart is a full-stack e-commerce application built with Node.js, Express.js, MongoDB and React.js. It provides user authentication (JWT + OAuth2.0) , authorization, product management, order management and payment gateway integration.",
     "contact": {
       "name": "Subrata Mondal",
-      "email": "subratamondal@tutanota.com"
+      "email": "hi@subratamondal.dev"
     },
     "version": "1.0.0"
   },
-  "servers": [
-    {
-      "url": "/api/v1"
-    }
-  ],
   "externalDocs": {
     "description": "Github Repo",
     "url": "https://github.com/subratamondal1029/techkart"
   },
+  "servers": [
+    {
+      "url": "https://techkart.dedyn.io",
+      "description": "Not Active"
+    }
+  ],
   "tags": [
     {
       "name": "users"
@@ -70,8 +71,7 @@
                   "properties": {
                     "status": {
                       "type": "number",
-                      "description": "status code for response",
-                      "faker": "datatype.number"
+                      "description": "status code for response"
                     },
                     "success": {
                       "type": "boolean",
@@ -79,8 +79,7 @@
                     },
                     "message": {
                       "type": "string",
-                      "description": "Response Message",
-                      "faker": "datatype.string"
+                      "description": "Response Message"
                     },
                     "data": {
                       "type": "object",
@@ -88,6 +87,90 @@
                     }
                   },
                   "required": ["status", "success", "message", "data"]
+                },
+                "example": {
+                  "success": true,
+                  "status": 200,
+                  "message": "Password reset link sent",
+                  "data": {}
+                }
+              }
+            },
+            "headers": {}
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": ["status", "success", "message", "errors", "data"]
+                },
+                "example": {
+                  "status": 404,
+                  "success": false,
+                  "message": "User not found",
+                  "errors": [],
+                  "data": null
+                }
+              }
+            },
+            "headers": {}
+          },
+          "429": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": ["status", "success", "message", "errors", "data"]
+                },
+                "example": {
+                  "status": 429,
+                  "success": false,
+                  "message": "Too many requests",
+                  "errors": [],
+                  "data": null
                 }
               }
             },
@@ -146,8 +229,47 @@
                 "example": {
                   "success": true,
                   "status": 200,
-                  "message": "Token is valid",
+                  "message": "User Verified",
                   "data": {}
+                }
+              }
+            },
+            "headers": {}
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": ["status", "success", "message", "errors", "data"]
+                },
+                "example": {
+                  "status": 400,
+                  "success": false,
+                  "message": "Invalid or expired token",
+                  "errors": [],
+                  "data": null
                 }
               }
             },
@@ -205,6 +327,129 @@
                     }
                   },
                   "required": ["success", "status", "message", "data"]
+                },
+                "example": {
+                  "success": true,
+                  "status": 200,
+                  "message": "Password updated",
+                  "data": {}
+                }
+              }
+            },
+            "headers": {}
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": ["status", "success", "message", "errors", "data"]
+                },
+                "example": {
+                  "status": 400,
+                  "success": false,
+                  "message": "Invalid or expired token",
+                  "errors": [],
+                  "data": null
+                }
+              }
+            },
+            "headers": {}
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": ["status", "success", "message", "errors", "data"]
+                },
+                "example": {
+                  "status": 404,
+                  "success": false,
+                  "message": "User not found",
+                  "errors": [],
+                  "data": null
+                }
+              }
+            },
+            "headers": {}
+          },
+          "422": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": ["status", "success", "message", "errors", "data"]
+                },
+                "example": {
+                  "status": 422,
+                  "success": false,
+                  "message": "Password cannot be same as old password",
+                  "errors": [],
+                  "data": null
                 }
               }
             },
@@ -314,19 +559,54 @@
                   },
                   "required": ["success", "status", "message", "data"]
                 },
-                "example": {
-                  "success": true,
-                  "status": 201,
-                  "message": "User created",
-                  "data": {
-                    "name": "John Doe",
-                    "email": "johndoe@example.com",
-                    "label": "user",
-                    "provider": "local",
-                    "_id": "67e406d4cab7ac65ac76fb54",
-                    "createdAt": "2025-03-26T13:53:24.177Z",
-                    "updatedAt": "2025-03-26T13:53:24.177Z",
-                    "__v": 0
+                "examples": {
+                  "1": {
+                    "summary": "successfully user created",
+                    "value": {
+                      "success": true,
+                      "status": 201,
+                      "message": "User created",
+                      "data": {
+                        "name": "John Doe",
+                        "email": "johndoe@example.com",
+                        "label": "user",
+                        "provider": "local",
+                        "_id": "67e406d4cab7ac65ac76fb54",
+                        "createdAt": "2025-03-26T13:53:24.177Z",
+                        "updatedAt": "2025-03-26T13:53:24.177Z",
+                        "__v": 0
+                      }
+                    }
+                  },
+                  "2": {
+                    "summary": "wrong password format",
+                    "value": {
+                      "status": 400,
+                      "success": false,
+                      "message": "Password must be at least 8 characters long and contain at least one number, one lowercase letter, and one uppercase letter",
+                      "errors": [],
+                      "data": null
+                    }
+                  },
+                  "3": {
+                    "summary": "already exist user",
+                    "value": {
+                      "status": 409,
+                      "success": false,
+                      "message": "User already exists",
+                      "errors": [],
+                      "data": null
+                    }
+                  },
+                  "4": {
+                    "summary": "invalid email format",
+                    "value": {
+                      "status": 400,
+                      "success": false,
+                      "message": "Invalid email",
+                      "errors": [],
+                      "data": null
+                    }
                   }
                 }
               }
@@ -364,7 +644,7 @@
                 "example": {
                   "status": 400,
                   "success": false,
-                  "message": "Password must be at least 8 characters long and contain at least one number, one lowercase letter, and one uppercase letter",
+                  "message": "Invalid email",
                   "errors": [],
                   "data": null
                 }
@@ -390,9 +670,7 @@
                     },
                     "errors": {
                       "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
+                      "items": {}
                     },
                     "data": {
                       "type": "null"
@@ -404,45 +682,6 @@
                   "status": 409,
                   "success": false,
                   "message": "User already exists",
-                  "errors": [],
-                  "data": null
-                }
-              }
-            },
-            "headers": {}
-          },
-          "x-400:invalid email format": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "integer"
-                    },
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "errors": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    },
-                    "data": {
-                      "type": "null"
-                    }
-                  },
-                  "required": ["status", "success", "message", "errors", "data"]
-                },
-                "example": {
-                  "status": 400,
-                  "success": false,
-                  "message": "Invalid email",
                   "errors": [],
                   "data": null
                 }
@@ -555,9 +794,7 @@
                     },
                     "errors": {
                       "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
+                      "items": {}
                     },
                     "data": {
                       "type": "null"
@@ -884,51 +1121,27 @@
                   },
                   "required": ["status", "success", "message", "errors", "data"]
                 },
-                "example": {
-                  "status": 401,
-                  "success": false,
-                  "message": "Invalid email Cannot find user",
-                  "errors": [],
-                  "data": null
-                }
-              }
-            },
-            "headers": {}
-          },
-          "x-401:wrong password": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "integer"
-                    },
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "errors": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    },
-                    "data": {
-                      "type": "null"
+                "examples": {
+                  "2": {
+                    "summary": "Exception",
+                    "value": {
+                      "status": 401,
+                      "success": false,
+                      "message": "Invalid email Cannot find user",
+                      "errors": [],
+                      "data": null
                     }
                   },
-                  "required": ["status", "success", "message", "errors", "data"]
-                },
-                "example": {
-                  "status": 401,
-                  "success": false,
-                  "message": "Wrong password",
-                  "errors": [],
-                  "data": null
+                  "3": {
+                    "summary": "Wrong password",
+                    "value": {
+                      "status": 401,
+                      "success": false,
+                      "message": "Wrong password",
+                      "errors": [],
+                      "data": null
+                    }
+                  }
                 }
               }
             },
@@ -997,9 +1210,7 @@
                     },
                     "errors": {
                       "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
+                      "items": {}
                     },
                     "data": {
                       "type": "null"
@@ -1114,9 +1325,7 @@
                     },
                     "errors": {
                       "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
+                      "items": {}
                     },
                     "data": {
                       "type": "null"
@@ -1172,16 +1381,8 @@
           }
         ],
         "responses": {
-          "200": {
+          "302": {
             "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {}
-                }
-              }
-            },
             "headers": {}
           }
         },
@@ -1211,6 +1412,9 @@
                   }
                 },
                 "required": ["file", "entityType"]
+              },
+              "example": {
+                "entityType": "product"
               }
             }
           }
@@ -1313,9 +1517,7 @@
                     },
                     "errors": {
                       "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
+                      "items": {}
                     },
                     "data": {
                       "type": "null"
@@ -1361,6 +1563,14 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/octet-stream": {
+                "schema": {}
+              }
+            }
+          },
           "404": {
             "description": "",
             "content": {
@@ -1472,9 +1682,7 @@
                     },
                     "errors": {
                       "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
+                      "items": {}
                     },
                     "data": {
                       "type": "null"
@@ -1592,9 +1800,7 @@
                     },
                     "errors": {
                       "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
+                      "items": {}
                     },
                     "data": {
                       "type": "null"
@@ -1699,8 +1905,7 @@
                   "properties": {
                     "status": {
                       "type": "number",
-                      "description": "status code for response",
-                      "faker": "datatype.number"
+                      "description": "status code for response"
                     },
                     "success": {
                       "type": "boolean",
@@ -1708,8 +1913,7 @@
                     },
                     "message": {
                       "type": "string",
-                      "description": "Response Message",
-                      "faker": "datatype.string"
+                      "description": "Response Message"
                     },
                     "data": {
                       "type": "object",
@@ -1717,6 +1921,97 @@
                     }
                   },
                   "required": ["status", "success", "message", "data"]
+                },
+                "example": {
+                  "success": true,
+                  "status": 200,
+                  "message": "Product fetched Successfully",
+                  "data": {
+                    "products": [
+                      {
+                        "_id": "682b67807cf29d56e83b3a02",
+                        "name": "boAt Rockerz 450",
+                        "description": "Wireless Bluetooth headphones with immersive sound, long battery life, and ergonomic design.",
+                        "price": 1499,
+                        "tags": [
+                          "headphones",
+                          "wireless",
+                          "bluetooth",
+                          "audio",
+                          "boat",
+                          "sound",
+                          "noise cancelling"
+                        ],
+                        "category": "Earphones & Headphones",
+                        "company": "boAt",
+                        "image": "682b677e7cf29d56e83b39ff",
+                        "sellerId": "67e77fd4b6f5571d1e68c452",
+                        "createdAt": "2025-05-19T17:16:48.016Z",
+                        "updatedAt": "2025-05-19T17:16:48.016Z",
+                        "__v": 0
+                      },
+                      {
+                        "_id": "67e7849b806e563227d47941",
+                        "name": "Samsung Galaxy Watch 7",
+                        "description": "Premium smartwatch with Super AMOLED display, fitness tracking, ECG, and long battery life.",
+                        "price": 18999,
+                        "tags": [
+                          "smartwatch",
+                          "wearable",
+                          "fitness",
+                          "AMOLED",
+                          "Samsung"
+                        ],
+                        "category": "Wearables",
+                        "company": "Samsung",
+                        "image": "682c17d3539a2d96139cdb89",
+                        "createdAt": "2025-05-20T10:00:00.000Z",
+                        "updatedAt": "2025-05-20T10:00:00.000Z",
+                        "sellerId": "67e77fd4b6f5571d1e68c452"
+                      }
+                    ],
+                    "currentPage": 1,
+                    "totalPages": 1
+                  }
+                }
+              }
+            },
+            "headers": {}
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": ["status", "success", "message", "errors", "data"]
+                },
+                "example": {
+                  "status": 401,
+                  "success": false,
+                  "message": "Token Expired",
+                  "errors": [],
+                  "data": null
                 }
               }
             },
@@ -2589,32 +2884,6 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "status": {
-                      "type": "integer"
-                    },
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "data": {
-                      "type": "null"
-                    }
-                  },
-                  "required": ["status", "success", "message", "data"]
-                }
-              }
-            },
-            "headers": {}
-          },
-          "x-200:success": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
                     "success": {
                       "type": "boolean"
                     },
@@ -2806,137 +3075,6 @@
                     "data": {
                       "type": "object",
                       "properties": {
-                        "userId": {
-                          "type": "string"
-                        },
-                        "isOrdered": {
-                          "type": "boolean"
-                        },
-                        "_id": {
-                          "type": "string"
-                        },
-                        "products": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "productId": {
-                                "type": "string"
-                              },
-                              "quantity": {
-                                "type": "integer"
-                              },
-                              "_id": {
-                                "type": "string"
-                              }
-                            }
-                          }
-                        },
-                        "createdAt": {
-                          "type": "string"
-                        },
-                        "updatedAt": {
-                          "type": "string"
-                        },
-                        "__v": {
-                          "type": "integer"
-                        }
-                      },
-                      "required": [
-                        "userId",
-                        "isOrdered",
-                        "_id",
-                        "products",
-                        "createdAt",
-                        "updatedAt",
-                        "__v"
-                      ]
-                    }
-                  },
-                  "required": ["success", "status", "message", "data"]
-                },
-                "example": {
-                  "success": true,
-                  "status": 200,
-                  "message": "Cart updated successfully",
-                  "data": {
-                    "userId": "67e77e445c4f4364fe2825d0",
-                    "isOrdered": false,
-                    "_id": "67ea10d70e8ef24323c86d10",
-                    "products": [
-                      {
-                        "productId": "67e4de030638273a96dfe72e",
-                        "quantity": 1,
-                        "_id": "67ea10d70e8ef24323c86d11"
-                      }
-                    ],
-                    "createdAt": "2025-03-31T03:49:43.652Z",
-                    "updatedAt": "2025-03-31T03:49:43.652Z",
-                    "__v": 0
-                  }
-                }
-              }
-            },
-            "headers": {}
-          },
-          "400": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "integer"
-                    },
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "errors": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    },
-                    "data": {
-                      "type": "null"
-                    }
-                  },
-                  "required": ["status", "success", "message", "errors", "data"]
-                },
-                "example": {
-                  "status": 400,
-                  "success": false,
-                  "message": "Quantity must be more or less than current",
-                  "errors": [],
-                  "data": null
-                }
-              }
-            },
-            "headers": {}
-          },
-          "x-200:remove product": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "status": {
-                      "type": "integer"
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "data": {
-                      "type": "object",
-                      "properties": {
                         "_id": {
                           "type": "string"
                         },
@@ -2975,111 +3113,102 @@
                   },
                   "required": ["success", "status", "message", "data"]
                 },
-                "example": {
-                  "success": true,
-                  "status": 200,
-                  "message": "Cart updated successfully",
-                  "data": {
-                    "_id": "67ea10d70e8ef24323c86d10",
-                    "userId": "67e77e445c4f4364fe2825d0",
-                    "isOrdered": false,
-                    "products": [],
-                    "createdAt": "2025-03-31T03:49:43.652Z",
-                    "updatedAt": "2025-03-31T03:54:07.241Z",
-                    "__v": 1
+                "examples": {
+                  "1": {
+                    "summary": "remove product",
+                    "value": {
+                      "success": true,
+                      "status": 200,
+                      "message": "Cart updated successfully",
+                      "data": {
+                        "_id": "67ea10d70e8ef24323c86d10",
+                        "userId": "67e77e445c4f4364fe2825d0",
+                        "isOrdered": false,
+                        "products": [],
+                        "createdAt": "2025-03-31T03:49:43.652Z",
+                        "updatedAt": "2025-03-31T03:54:07.241Z",
+                        "__v": 1
+                      }
+                    }
+                  },
+                  "2": {
+                    "summary": "product and cart cretated",
+                    "value": {
+                      "success": true,
+                      "status": 200,
+                      "message": "Cart updated successfully",
+                      "data": {
+                        "userId": "67e77e445c4f4364fe2825d0",
+                        "isOrdered": false,
+                        "_id": "67ea10d70e8ef24323c86d10",
+                        "products": [
+                          {
+                            "productId": "67e4de030638273a96dfe72e",
+                            "quantity": 1,
+                            "_id": "67ea10d70e8ef24323c86d11"
+                          }
+                        ],
+                        "createdAt": "2025-03-31T03:49:43.652Z",
+                        "updatedAt": "2025-03-31T03:49:43.652Z",
+                        "__v": 0
+                      }
+                    }
+                  },
+                  "3": {
+                    "summary": "increase quantity",
+                    "value": {
+                      "success": true,
+                      "status": 200,
+                      "message": "Cart updated successfully",
+                      "data": {
+                        "_id": "67ea10d70e8ef24323c86d10",
+                        "userId": "67e77e445c4f4364fe2825d0",
+                        "isOrdered": false,
+                        "products": [
+                          {
+                            "productId": "67e4de030638273a96dfe72e",
+                            "quantity": 2,
+                            "_id": "67ea11f00e8ef24323c86d1b"
+                          }
+                        ],
+                        "createdAt": "2025-03-31T03:49:43.652Z",
+                        "updatedAt": "2025-03-31T03:54:30.561Z",
+                        "__v": 2
+                      }
+                    }
                   }
                 }
               }
             },
             "headers": {}
           },
-          "x-200:increase quantity": {
+          "400": {
             "description": "",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "success": {
-                      "type": "boolean"
-                    },
                     "status": {
                       "type": "integer"
+                    },
+                    "success": {
+                      "type": "boolean"
                     },
                     "message": {
                       "type": "string"
                     },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
                     "data": {
-                      "type": "object",
-                      "properties": {
-                        "_id": {
-                          "type": "string"
-                        },
-                        "userId": {
-                          "type": "string"
-                        },
-                        "isOrdered": {
-                          "type": "boolean"
-                        },
-                        "products": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "productId": {
-                                "type": "string"
-                              },
-                              "quantity": {
-                                "type": "integer"
-                              },
-                              "_id": {
-                                "type": "string"
-                              }
-                            }
-                          }
-                        },
-                        "createdAt": {
-                          "type": "string"
-                        },
-                        "updatedAt": {
-                          "type": "string"
-                        },
-                        "__v": {
-                          "type": "integer"
-                        }
-                      },
-                      "required": [
-                        "_id",
-                        "userId",
-                        "isOrdered",
-                        "products",
-                        "createdAt",
-                        "updatedAt",
-                        "__v"
-                      ]
+                      "type": "null"
                     }
                   },
-                  "required": ["success", "status", "message", "data"]
-                },
-                "example": {
-                  "success": true,
-                  "status": 200,
-                  "message": "Cart updated successfully",
-                  "data": {
-                    "_id": "67ea10d70e8ef24323c86d10",
-                    "userId": "67e77e445c4f4364fe2825d0",
-                    "isOrdered": false,
-                    "products": [
-                      {
-                        "productId": "67e4de030638273a96dfe72e",
-                        "quantity": 2,
-                        "_id": "67ea11f00e8ef24323c86d1b"
-                      }
-                    ],
-                    "createdAt": "2025-03-31T03:49:43.652Z",
-                    "updatedAt": "2025-03-31T03:54:30.561Z",
-                    "__v": 2
-                  }
+                  "required": ["status", "success", "message", "errors", "data"]
                 }
               }
             },
@@ -3121,8 +3250,7 @@
                   "properties": {
                     "status": {
                       "type": "number",
-                      "description": "status code for response",
-                      "faker": "datatype.number"
+                      "description": "status code for response"
                     },
                     "success": {
                       "type": "boolean",
@@ -3130,8 +3258,7 @@
                     },
                     "message": {
                       "type": "string",
-                      "description": "Response Message",
-                      "faker": "datatype.string"
+                      "description": "Response Message"
                     },
                     "data": {
                       "type": "object",
@@ -3141,6 +3268,128 @@
                     }
                   },
                   "required": ["status", "success", "message", "data"]
+                },
+                "example": {
+                  "success": true,
+                  "status": 200,
+                  "message": "Orders Fetched",
+                  "data": {
+                    "orders": [
+                      {
+                        "_id": "682c1b5e539a2d96139cdbc3",
+                        "userId": "67e77e445c4f4364fe2825d0",
+                        "paymentId": "pay_QX4s5m8AOuk8vF",
+                        "cart": {
+                          "_id": "682c1b1b539a2d96139cdbb4",
+                          "products": [
+                            {
+                              "product": {
+                                "_id": "67e4de030638273a96dfe72e",
+                                "name": "RGB Gaming Mechanical Keyboard",
+                                "description": "A premium mechanical keyboard with per-key RGB lighting, customizable macros, and a durable aluminum frame.",
+                                "price": 11999,
+                                "tags": [
+                                  "keyboard",
+                                  "gaming",
+                                  "mechanical",
+                                  "RGB",
+                                  "hot-swappable",
+                                  "wireless",
+                                  "backlit",
+                                  "Razer",
+                                  "macros",
+                                  "premium"
+                                ],
+                                "category": "Keyboards",
+                                "company": "Razer",
+                                "image": "67e4ddee0638273a96dfe72b",
+                                "sellerId": "67e411b8c090932e2a16a4fb",
+                                "createdAt": "2025-03-27T05:11:31.134Z",
+                                "updatedAt": "2025-05-19T17:26:40.810Z",
+                                "__v": 2
+                              },
+                              "quantity": 1
+                            },
+                            {
+                              "product": {
+                                "_id": "682b67807cf29d56e83b3a02",
+                                "name": "boAt Rockerz 450",
+                                "description": "Wireless Bluetooth headphones with immersive sound, long battery life, and ergonomic design.",
+                                "price": 1499,
+                                "tags": [
+                                  "headphones",
+                                  "wireless",
+                                  "bluetooth",
+                                  "audio",
+                                  "boat",
+                                  "sound",
+                                  "noise cancelling"
+                                ],
+                                "category": "Earphones & Headphones",
+                                "company": "boAt",
+                                "image": "682b677e7cf29d56e83b39ff",
+                                "sellerId": "67e77fd4b6f5571d1e68c452",
+                                "createdAt": "2025-05-19T17:16:48.016Z",
+                                "updatedAt": "2025-05-19T17:16:48.016Z",
+                                "__v": 0
+                              },
+                              "quantity": 1
+                            }
+                          ]
+                        },
+                        "totalAmount": 13498,
+                        "customerName": "Subrata Mondal",
+                        "customerPhone": "+919832674420",
+                        "address": "paschim alichak pakar pull, West Bengal, East Midnapore, 721430, India",
+                        "isShipped": false,
+                        "isDelivered": false,
+                        "isCancelled": false,
+                        "isRefund": false,
+                        "orderDate": "2025-05-20T06:04:14.087Z"
+                      }
+                    ],
+                    "totalPages": 0,
+                    "currentPage": 1
+                  }
+                }
+              }
+            },
+            "headers": {}
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": ["status", "success", "message", "errors", "data"]
+                },
+                "example": {
+                  "status": 403,
+                  "success": false,
+                  "message": "Unauthorized",
+                  "errors": [],
+                  "data": null
                 }
               }
             },
@@ -3308,51 +3557,27 @@
                   },
                   "required": ["status", "success", "message", "errors", "data"]
                 },
-                "example": {
-                  "status": 400,
-                  "success": false,
-                  "message": "Amount is required",
-                  "errors": [],
-                  "data": null
-                }
-              }
-            },
-            "headers": {}
-          },
-          "x-400:if amount 0": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "integer"
-                    },
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "errors": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    },
-                    "data": {
-                      "type": "null"
+                "examples": {
+                  "2": {
+                    "summary": "if amount is empty",
+                    "value": {
+                      "status": 400,
+                      "success": false,
+                      "message": "Amount is required",
+                      "errors": [],
+                      "data": null
                     }
                   },
-                  "required": ["status", "success", "message", "errors", "data"]
-                },
-                "example": {
-                  "status": 400,
-                  "success": false,
-                  "message": "Amount must be greater than 0",
-                  "errors": [],
-                  "data": null
+                  "3": {
+                    "summary": "Amount is 0",
+                    "value": {
+                      "status": 400,
+                      "success": false,
+                      "message": "Amount must be greater than 0",
+                      "errors": [],
+                      "data": null
+                    }
+                  }
                 }
               }
             },
@@ -3397,89 +3622,6 @@
         },
         "responses": {
           "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "status": {
-                      "type": "integer"
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "data": {
-                      "type": "object",
-                      "properties": {
-                        "status": {
-                          "type": "string"
-                        },
-                        "message": {
-                          "type": "string"
-                        }
-                      },
-                      "required": ["status", "message"]
-                    }
-                  },
-                  "required": ["success", "status", "message", "data"]
-                },
-                "example": {
-                  "success": true,
-                  "status": 200,
-                  "message": "Payment verified successfully",
-                  "data": {
-                    "status": "attempted",
-                    "message": "Payment Attempted for 2 but not Successful"
-                  }
-                }
-              }
-            },
-            "headers": {}
-          },
-          "400": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "integer"
-                    },
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "errors": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    },
-                    "data": {
-                      "type": "null"
-                    }
-                  },
-                  "required": ["status", "success", "message", "errors", "data"]
-                },
-                "example": {
-                  "status": 400,
-                  "success": false,
-                  "message": "The id provided does not exist",
-                  "errors": [],
-                  "data": null
-                }
-              }
-            },
-            "headers": {}
-          },
-          "x-200:success": {
             "description": "",
             "content": {
               "application/json": {
@@ -3549,23 +3691,79 @@
                   },
                   "required": ["success", "status", "message", "data"]
                 },
-                "example": {
-                  "success": true,
-                  "status": 200,
-                  "message": "Payment verified successfully",
-                  "data": {
-                    "status": "paid",
-                    "message": "Payment Successful",
-                    "amount": 200,
-                    "currency": "INR",
-                    "method": "netbanking",
-                    "bank": "YESB",
-                    "wallet": null,
-                    "upi": null,
-                    "card": null,
-                    "paymentId": "pay_QDQOEGPCWlB1B8",
-                    "orderId": "order_QDQFzRmo8fypOH"
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "success": true,
+                      "status": 200,
+                      "message": "Payment verified successfully",
+                      "data": {
+                        "status": "paid",
+                        "message": "Payment Successful",
+                        "amount": 200,
+                        "currency": "INR",
+                        "method": "netbanking",
+                        "bank": "YESB",
+                        "wallet": null,
+                        "upi": null,
+                        "card": null,
+                        "paymentId": "pay_QDQOEGPCWlB1B8",
+                        "orderId": "order_QDQFzRmo8fypOH"
+                      }
+                    }
+                  },
+                  "2": {
+                    "summary": "Attempted",
+                    "value": {
+                      "success": true,
+                      "status": 200,
+                      "message": "Payment verified successfully",
+                      "data": {
+                        "status": "attempted",
+                        "message": "Payment Attempted for 2 but not Successful"
+                      }
+                    }
                   }
+                }
+              }
+            },
+            "headers": {}
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  },
+                  "required": ["status", "success", "message", "errors", "data"]
+                },
+                "example": {
+                  "status": 400,
+                  "success": false,
+                  "message": "The id provided does not exist",
+                  "errors": [],
+                  "data": null
                 }
               }
             },
@@ -3772,13 +3970,6 @@
                     }
                   },
                   "required": ["status", "success", "message", "errors", "data"]
-                },
-                "example": {
-                  "status": 400,
-                  "success": false,
-                  "message": "Invalid phone number format",
-                  "errors": [],
-                  "data": null
                 }
               }
             },
@@ -4374,9 +4565,7 @@
                     },
                     "errors": {
                       "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
+                      "items": {}
                     },
                     "data": {
                       "type": "null"
@@ -4804,7 +4993,10 @@
                 },
                 "required": ["isDelivered", "route"]
               },
-              "example": "{\n    // \"isShipped\": true\n    // or\n    \"isDelivered\": true,\n    \"route\": \"order/:id\"\n    // or\n    // \"route\": \"order?id=\"\n}"
+              "example": {
+                "isDelivered": true,
+                "route": "order/:id"
+              }
             }
           }
         },
@@ -5171,27 +5363,12 @@
                   },
                   "required": ["status", "success", "message", "errors", "data"]
                 },
-                "examples": {
-                  "1": {
-                    "summary": "error response",
-                    "value": {
-                      "status": 500,
-                      "success": false,
-                      "message": "This is an error",
-                      "errors": [],
-                      "data": null
-                    }
-                  },
-                  "2": {
-                    "summary": "Exception",
-                    "value": {
-                      "status": 500,
-                      "success": false,
-                      "message": "This is an error",
-                      "errors": [],
-                      "data": null
-                    }
-                  }
+                "example": {
+                  "status": 500,
+                  "success": false,
+                  "message": "This is an error",
+                  "errors": [],
+                  "data": null
                 }
               }
             },
@@ -5204,6 +5381,7 @@
   },
   "components": {
     "schemas": {},
+    "responses": {},
     "securitySchemes": {
       "bearer": {
         "type": "http",
