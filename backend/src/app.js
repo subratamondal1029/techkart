@@ -44,7 +44,7 @@ app.use("/api", requestLogger);
 app.use(
   "/api/docs",
   swaggerUi.serve,
-  swaggerUi.setup(require("../test/swagger.json"))
+  swaggerUi.setup(require("./assets/openapi.json"))
 );
 
 // slowdown the response for testing in development mode
